@@ -1,0 +1,11 @@
+import db from '../db.js';
+
+export const createUser = (username , password , callback) => {
+    const query = 'INSERT INTO users (username, password) VALUES (?, ?)';
+    db.query(query, [username, password], callback);
+};
+
+export const getUserByUsername = (username, callback) => {
+    const query = 'SELECT * FROM users WHERE username = ?';
+    db.query(query, [username], callback);
+};
